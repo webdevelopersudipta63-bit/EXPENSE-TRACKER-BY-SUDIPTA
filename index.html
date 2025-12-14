@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXPENSE TRACKER BY SUDIPTA</title>
+</head>
+<style>
+    body {
+        font-family: agency fb semibold;
+        font-size: 1.8rem;
+        background-color: rgb(15, 63, 119);
+
+    }
+
+    main {
+        display: flex;
+    }
+
+    .heading {
+        color: white;
+        background-color: rgb(27, 115, 216);
+        width: 100%;
+        height: auto;
+        margin: 0px 0px;
+        text-align: center;
+    }
+
+    .blanchalmond {
+        color: blanchedalmond;
+    }
+
+    .left {
+        width: 50%;
+        border-right: 2px solid rgb(27, 115, 216);
+        height: 100%;
+
+    }
+
+    h2 {
+        color: blanchedalmond;
+        margin: 10px 10px;
+    }
+
+    select {
+        background-color: rgb(27, 115, 216);
+        color: white;
+        margin: 0px 10px;
+        width: 200px;
+        height: 20px;
+        font-size: 1rem;
+
+    }
+
+    input {
+        background-color: rgb(27, 115, 216);
+        color: white;
+        margin: 0px 10px;
+        width: 200px;
+        height: 20px;
+        font-size: 1rem;
+        text-decoration: burlywood;
+    }
+
+    button {
+        background-color: rgb(27, 115, 216);
+        color: white;
+        margin: 0px 10px;
+        width: 200px;
+        height: 30px;
+        font-size: 1rem;
+        text-decoration: burlywood;
+    }
+
+    ul {
+        color: white;
+        font-size: 1.4rem;
+    }
+    footer {
+        margin: 100px 100px;
+        
+    }
+    a {
+        text-decoration: none;
+        color: aliceblue;
+    }
+    h1 {
+        color: blanchedalmond;
+        margin: 10px 10px;
+    }
+</style>
+
+<body>
+    <header>
+        <h1>EXPENSE TRACKER BY SUDIPTA</h1>
+        <div class="heading">Hello, My name is <span class="blanchalmond">Sudipta Mondal</span>. Welcome to my <span
+                class="blanchalmond">Expense Tracker</span> Website :</div>
+    </header>
+    <hr>
+    <main>
+        <div class="left">
+
+            <div class="catatgory">
+                <h2>ENTER THE TYPE OF CATAGORY :</h2>
+                <select name="" id="catagory">
+                    <option value="Daily Expenses" class="value">Daily Expenses</option>
+                    <option value="Travel" class="value">Travel</option>
+                    <option value="Fees" class="value">Fees</option>
+                    <option value="Tax" class="value">Tax</option>
+                    <option value="Clothing" class="value">Clothing</option>
+                    <option value="Bill" class="value">Bill</option>
+                </select>
+            </div>
+            <hr>
+            <div class="amount">
+                <h2>ENTER THE AMOUNT :</h2>
+                <input type="number" name="amount" id="amount">
+            </div>
+            <hr>
+            <div class="currency">
+                <h2>ENTER THE CURRENCY PAIR:</h2>
+                <select name="" id="currency">
+                    <option value="RUPPEE" class="value">RUPPEE</option>
+                    <option value="DOLLAR" class="value">DOLLAR</option>
+                    <option value="DHIRAM" class="value">DHIRAM</option>
+                    <option value="EURO" class="value">EURO</option>
+                    <option value="STERLING" class="value">STERLING</option>
+                    <option value="TAKA" class="value">TAKA</option>
+                </select>
+            </div>
+            <hr>
+            <div id="addBtn" class="addBtn">
+                <h2>ADD EXPENSE :</h2>
+                <button id="addButton">ADD</button>
+            </div>
+        </div>
+        <div class="right">
+            <H2>YOUR TOTAL EXPENSES :</H2>
+            <ul id="list"></ul>
+        </div>
+    </main>
+    <footer>
+        <a href="https://webdevelopersudipta63-bit.github.io/Sudipta-s-Portfolio-Website">Go to my Portfolio Website</a>
+    </footer>
+    <script>
+        let data = [];
+
+        function load() {
+            const saved = localStorage.getItem("expense-data");
+            data = saved ? JSON.parse(saved) : [];
+            display();
+        }
+
+        function save() {
+            localStorage.setItem("expense-data", JSON.stringify(data));
+
+        }
+
+        function addEntry() {
+            const catagory = document.getElementById("catagory").value;
+            const amount = Number(document.getElementById("amount").value);
+            const currency = document.getElementById("currency").value;
+
+            if (!amount) {
+                alert("Please Enter A Valid Amount");
+                return;
+            }
+            data.push({ catagory, amount, currency });
+            save();
+            display();
+        }
+
+
+
+        function display() {
+            const list = document.getElementById("list");
+            const totalElement = document.getElementById("total");
+
+            list.innerHTML = "";
+
+            let total = 0;
+
+            data.forEach((item, index) => {
+                const li = document.createElement("li");
+                li.textContent = `${item.catagory} - ${item.amount} ${item.currency}`;
+
+                const del = document.createElement("button");
+                del.textContent = "X";
+                del.style.marginLeft = "20px";
+                del.onclick = () => {
+                    data.splice(index, 1);
+                    save();
+                    display();
+                }
+
+                li.appendChild(del);
+                list.appendChild(li);
+                total += item.amount;
+            });
+            totalElement.textContent = total;
+        }
+        document.getElementById("addButton").addEventListener("click", addEntry);
+
+        load();
+    </script>
+</body>
+
+</html>
